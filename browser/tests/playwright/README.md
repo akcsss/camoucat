@@ -19,6 +19,10 @@ Each guard belongs to one of three groups (`GROUPS` in
 
 A new guard must be added to a group; `ci/tests` fails until it is.
 
+Some guards need [`requirements.txt`](requirements.txt) (`pip install -r`) and
+Docker: the HTTP/3 ones run QUIC origins of their own at an address that is not
+private, on a bridge network they create.
+
 ```bash
 python3 -m ci.run_patch_guards --binary /path/to/camoucat-bin
 python3 -m ci.run_patch_guards --binary /path/to/camoucat-bin --group automation
